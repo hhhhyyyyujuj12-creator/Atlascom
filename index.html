@@ -1998,9 +1998,12 @@ function formatCount(value) {
 
 function renderAll() {
   const sourceRows = searchQuery ? (searchRows || []) : allRows;
-  $('count-home').textContent = formatCount(sourceRows.length);
-  $('count-reels').textContent = formatCount(sourceRows.filter(r => getMediaType(r) === 'video').length);
-  $('count-images').textContent = formatCount(sourceRows.filter(r => getMediaType(r) === 'image').length);
+  const homeCountEl = $('count-home');
+  const reelsCountEl = $('count-reels');
+  const imagesCountEl = $('count-images');
+  if (homeCountEl) homeCountEl.textContent = formatCount(sourceRows.length);
+  if (reelsCountEl) reelsCountEl.textContent = formatCount(sourceRows.filter(r => getMediaType(r) === 'video').length);
+  if (imagesCountEl) imagesCountEl.textContent = formatCount(sourceRows.filter(r => getMediaType(r) === 'image').length);
   const homeRows = getFilteredHome();
   if (searchQuery && !homeRows.length) gridHome.innerHTML = `<div class="empty"><i class="fa-solid fa-magnifying-glass"></i><p>ما لقينا نتائج مطابقة</p><span>جرّب كلمة ثانية أو تأكد من الكتابة</span></div>`;
   else if (homeFilter === 'following' && !homeRows.length) gridHome.innerHTML = `<div class="empty"><i class="fa-solid fa-user-plus"></i><p>لا يوجد محتوى من متابَعيك</p><span>ابدأ بمتابعة البعض</span></div>`;
