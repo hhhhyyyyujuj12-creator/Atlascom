@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="HONDER">
-<title>HONDER</title>
+<meta name="apple-mobile-web-app-title" content="HONDERHUB">
+<title>HONDERHUB</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -1032,7 +1032,7 @@ main{width:100%;max-width:1480px;margin:0 auto;padding-inline:clamp(0px,1.8vw,26
   <div class="warning-box">
     <div class="warning-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
     <h2>تنبيه مهم قبل الدخول</h2>
-    <p>مرحباً بك في <b>HONDER</b>. قبل المتابعة:</p>
+    <p>مرحباً بك في <b>HONDERHUB</b>. قبل المتابعة:</p>
     <div class="warning-list">
       <div><i class="fa-solid fa-circle-check"></i> الموقع <b>مجاني بالكامل</b> ومتاح للجميع.</div>
       <div><i class="fa-solid fa-circle-check"></i> النشر متاح للمسجّلين فقط.</div>
@@ -1046,7 +1046,7 @@ main{width:100%;max-width:1480px;margin:0 auto;padding-inline:clamp(0px,1.8vw,26
 
 <header>
   <button class="header-icon-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
-  <div class="logo"><span class="logo-honder">HONDER</span></div>
+  <div class="logo"><span class="logo-honder">HONDERHUB</span></div>
   <div class="search-wrap">
     <input type="text" id="searchInput" placeholder="ابحث..." oninput="applySearch()">
     <i class="fa-solid fa-magnifying-glass"></i>
@@ -1059,7 +1059,7 @@ main{width:100%;max-width:1480px;margin:0 auto;padding-inline:clamp(0px,1.8vw,26
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-brand">
-    <div class="logo"><span class="logo-honder">HONDER</span></div>
+    <div class="logo"><span class="logo-honder">HONDERHUB</span></div>
   </div>
   <div class="sidebar-user" id="sidebarUser">
     <div class="sidebar-user-info">
@@ -1133,18 +1133,14 @@ main{width:100%;max-width:1480px;margin:0 auto;padding-inline:clamp(0px,1.8vw,26
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('uploadModal')"><i class="fa-solid fa-xmark"></i></button>
     <h2><i class="fa-solid fa-cloud-arrow-up"></i> نشر جديد</h2>
-    <p class="modal-sub">اختر نوع المنشور ثم املأ البيانات.</p>
+    <p class="modal-sub">انشر صورك أو مقاطعك القصيرة والطويلة — الحد الأقصى للفيديو 7 دقائق.</p>
     <div class="post-type-tabs" id="postTypeTabs">
-      <button type="button" class="post-type-tab active" data-type="text" onclick="setPostType('text')"><i class="fa-solid fa-pen-nib"></i>نصي</button>
-      <button type="button" class="post-type-tab" data-type="audio" onclick="setPostType('audio')"><i class="fa-solid fa-microphone"></i>صوتي</button>
-      <button type="button" class="post-type-tab" data-type="code" onclick="setPostType('code')"><i class="fa-solid fa-folder-open"></i>ملفات</button>
+      <button type="button" class="post-type-tab active" data-type="image" onclick="setPostType('image')"><i class="fa-solid fa-images"></i>صور</button>
+      <button type="button" class="post-type-tab" data-type="video" onclick="setPostType('video')"><i class="fa-solid fa-video"></i>مقاطع فيديو</button>
     </div>
-    <input type="text" id="uploadTitle" class="input-field" placeholder="العنوان *" maxlength="80">
+    <input type="text" id="uploadTitle" class="input-field" placeholder="عنوان المنشور (اختياري)" maxlength="80">
     <div id="uploadDescWrap">
-      <div id="uploadRichEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="اكتب منشورك هنا..."></div>
-      <div class="editor-hint">اكتب محتواك ببساطة وبدون تنسيقات إضافية</div>
-      <textarea id="uploadDesc" class="input-field" rows="2" placeholder="وصف مختصر (اختياري)" maxlength="300" style="display:none"></textarea>
-      
+      <textarea id="uploadDesc" class="input-field" rows="3" placeholder="اكتب وصفاً للمنشور (اختياري)" maxlength="3000"></textarea>
     </div>
     <div class="post-publish-options">
       <label>خصوصية المنشور</label>
@@ -1153,16 +1149,10 @@ main{width:100%;max-width:1480px;margin:0 auto;padding-inline:clamp(0px,1.8vw,26
     </div>
     <div class="file-drop" id="fileDrop">
       <i class="fa-solid fa-photo-film"></i>
-      <p>اسحب الملف هنا أو انقر للاختيار</p>
+      <p>اختر الصور أو مقطع فيديو واحداً</p>
       <div class="selected-file" id="selectedFile"></div>
       <div id="multiPreview" class="multi-preview"></div>
-      <input type="file" id="fileInput" accept=".py,.txt,text/x-python,text/plain" multiple hidden>
-      <div id="codeImageAttach" class="code-image-attach" style="display:none">
-        <div class="code-image-attach-head"><span><i class="fa-regular fa-images"></i> صور مرفقة بالمنشور</span><small>تظهر فوق بطاقة الملفات</small></div>
-        <button type="button" class="code-image-pick" onclick="document.getElementById('codeImageInput').click()"><i class="fa-solid fa-plus"></i> إضافة صور</button>
-        <input type="file" id="codeImageInput" accept="image/*" multiple hidden>
-        <div id="codeImagePreview" class="code-image-preview"></div>
-      </div>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
     </div>
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-label"><span id="progressStatus">جاري الرفع...</span><span id="progressPct">0%</span></div>
@@ -1343,7 +1333,7 @@ main{width:100%;max-width:1480px;margin:0 auto;padding-inline:clamp(0px,1.8vw,26
   <div class="modal-box delete-confirm-box logout-confirm-box" role="dialog" aria-modal="true" aria-labelledby="logoutConfirmTitle">
     <div class="delete-confirm-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
     <h2 id="logoutConfirmTitle">تسجيل الخروج؟</h2>
-    <p class="modal-sub">راح يتم تسجيل خروجك من حساب HONDER على هذا الجهاز.</p>
+    <p class="modal-sub">راح يتم تسجيل خروجك من حساب HONDERHUB على هذا الجهاز.</p>
     <div class="delete-confirm-actions">
       <button class="btn btn-ghost" onclick="closeModal('logoutConfirmModal')">إلغاء</button>
       <button class="btn btn-danger" id="confirmLogoutBtn" onclick="confirmLogout()">تسجيل الخروج</button>
@@ -1369,7 +1359,7 @@ let allRows = [], allUsers = [], allComments = [], allNotifs = [];
 let currentSection = 'home', searchQuery = '';
 let searchRows = null, searchRequestToken = 0;
 let currentFiles = [], currentFileType = null, codeImageFiles = [], avatarFile = null, editAvatarFile = null;
-let currentPostType = 'text';
+let currentPostType = 'image';
 let viewingProfileId = null, searchDebounce = null;
 let currentCommentsVideoId = null, currentCommentsVideoOwnerId = null, pendingDeleteCommentId = null;
 let homeFilter = 'all';
@@ -1613,28 +1603,17 @@ function renderSidebar() {
 function celebrate() { const box = $('celebration'); if (!box) return; const colors = ['#657dbd', '#394a79', '#394a79', '#52669f', '#b91c1c', '#a9a8d8']; const count = window.innerWidth < 600 ? 10 : 15; for (let i = 0; i < count; i++) { const el = document.createElement('div'); el.className = 'confetti'; el.style.left = Math.random() * 100 + '%'; el.style.background = colors[Math.floor(Math.random() * colors.length)]; el.style.animationDelay = (Math.random() * 0.4) + 's'; el.style.animationDuration = (1.8 + Math.random() * 1) + 's'; if (Math.random() > 0.5) el.style.borderRadius = '50%'; box.appendChild(el); setTimeout(() => el.remove(), 3000); } }
 function toggleSidebar() { $('sidebar').classList.toggle('active'); $('sidebarOverlay').classList.toggle('active'); }
 function setPostType(type) {
-  if (!['text','audio','code'].includes(type)) type = 'text';
-  currentPostType = type;
-  document.querySelectorAll('.post-type-tab').forEach(b => b.classList.toggle('active', b.dataset.type === type));
-  const fd=$('fileDrop'), fi=$('fileInput'), titleInput=$('uploadTitle'), descInput=$('uploadDesc');
-  const fdIcon=fd.querySelector(':scope > i'), fdText=fd.querySelector(':scope > p');
-  currentFiles=[]; currentFileType=null; codeImageFiles=[]; selectedFile.textContent=''; fi.value=''; $('multiPreview').innerHTML=''; $('multiPreview').classList.remove('active');
-  $('codeImageInput').value=''; document.querySelectorAll('#codeImagePreview img').forEach(img=>{if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src)}); $('codeImagePreview').innerHTML=''; $('codeImageAttach').style.display=type==='code'?'block':'none';
-  if (type==='text') {
-    fd.style.display='none'; titleInput.placeholder='عنوان (اختياري)'; descInput.placeholder='اكتب نصك هنا... *'; descInput.rows=6; descInput.maxLength=5000;
-    if ($('uploadRichEditor')) $('uploadRichEditor').dataset.placeholder='اكتب منشورك النصي هنا...';
-  } else if (type==='code') {
-    fd.style.display='block'; fi.accept='.py,.txt,text/x-python,text/plain'; fi.multiple=true;
-    if(fdIcon) fdIcon.className='fa-solid fa-file-code'; if(fdText) fdText.textContent='اختر ملفات المشروع (.py / .txt) — حتى 12 ملفاً';
-    titleInput.placeholder='اسم المشروع أو الملف *'; descInput.placeholder='وصف مختصر للمشروع (اختياري)'; descInput.rows=4; descInput.maxLength=3000;
-    if ($('uploadRichEditor')) $('uploadRichEditor').dataset.placeholder='اكتب وصفاً بسيطاً للمشروع...';
-  } else {
-    fd.style.display='block'; fi.accept='audio/*'; fi.multiple=false;
-    if(fdIcon) fdIcon.className='fa-solid fa-microphone'; if(fdText) fdText.textContent='اختر ملفاً صوتياً (MP3 / WAV / M4A)';
-    titleInput.placeholder='العنوان *'; descInput.placeholder='وصف مختصر (اختياري)'; descInput.rows=3; descInput.maxLength=3000;
-    if ($('uploadRichEditor')) $('uploadRichEditor').dataset.placeholder='أضف وصفاً للصوت...';
-  }
+  if (!['image','video'].includes(type)) type='image';
+  currentPostType=type;
+  document.querySelectorAll('.post-type-tab').forEach(b=>b.classList.toggle('active',b.dataset.type===type));
+  const fd=$('fileDrop'), fi=$('fileInput'), icon=fd.querySelector(':scope > i'), label=fd.querySelector(':scope > p');
+  currentFiles=[]; currentFileType=null; selectedFile.textContent=''; fi.value=''; multiPreview.innerHTML=''; multiPreview.classList.remove('active');
+  fi.accept=type==='image'?'image/*':'video/*'; fi.multiple=type==='image';
+  if(icon) icon.className=type==='image'?'fa-solid fa-images':'fa-solid fa-film';
+  if(label) label.textContent=type==='image'?'اختر حتى 8 صور':'اختر مقطع فيديو واحداً — الحد الأقصى 7 دقائق';
+  $('uploadTitle').placeholder='عنوان المنشور (اختياري)';
 }
+
 </script>
 <script>
 async function doSignup() {
@@ -1781,89 +1760,64 @@ $('signupAvatarInput').addEventListener('change', e => { if (!e.target.files.len
 function resetSignupForm() { $('signupUsername').value = ''; $('signupDisplayName').value = ''; $('signupPassword').value = ''; $('signupPassword2').value = ''; $('signupAvatarInput').value = ''; $('signupAvatarPreview').innerHTML = '<i class="fa-solid fa-user"></i>'; avatarFile = null; }
 </script>
 <script>
-function handleFabClick() { atlasEditorRange = null; if ($('uploadRichEditor')) $('uploadRichEditor').innerHTML = ''; setPostType('text'); if (!currentUser) { showToast('سجّل دخول للنشر', true); openModal('loginModal'); return; } if (currentProfile && currentProfile.is_banned) return showToast('حسابك محظور', true); openModal('uploadModal'); }
-['dragenter','dragover'].forEach(ev => fileDrop.addEventListener(ev, e => { e.preventDefault(); fileDrop.classList.add('dragover'); }));
-['dragleave','drop'].forEach(ev => fileDrop.addEventListener(ev, e => { e.preventDefault(); fileDrop.classList.remove('dragover'); }));
-fileDrop.addEventListener('drop', e => { if (e.dataTransfer.files.length) setFiles(e.dataTransfer.files); });
-fileDrop.addEventListener('click', () => fileInput.click());
-fileInput.addEventListener('change', e => { if (e.target.files.length) setFiles(e.target.files); });
-$('codeImageInput').addEventListener('change', e => { if (e.target.files.length) setCodeImages(e.target.files); });
-function setFiles(files) {
-  const arr=Array.from(files||[]); if(!arr.length) return;
-  currentFiles=[]; currentFileType=null; selectedFile.textContent=''; multiPreview.innerHTML=''; multiPreview.classList.remove('active');
-  if(currentPostType==='code') {
-    if(arr.length>12) return showToast('الحد الأقصى 12 ملفاً للمشروع الواحد',true);
-    const invalid=arr.find(f=>!['py','txt'].includes((f.name.split('.').pop()||'').toLowerCase()));
-    if(invalid) return showToast('ملفات المشروع تقبل امتداد .py و .txt فقط',true);
-    if(arr.some(f=>f.size>2*1024*1024)) return showToast('حجم كل ملف يجب ألا يتجاوز 2MB',true);
-    if(arr.reduce((n,f)=>n+f.size,0)>15*1024*1024) return showToast('الحجم الإجمالي للملفات يجب ألا يتجاوز 15MB',true);
-    currentFiles=arr; currentFileType='code'; selectedFile.textContent=`✓ تم اختيار ${arr.length} ملف للمشروع`; renderCodeUploadPreview(); return;
+function handleFabClick() { if ($('uploadDesc')) $('uploadDesc').value=''; setPostType('image'); if (!currentUser) { showToast('سجّل دخول للنشر',true); openModal('loginModal'); return; } if (currentProfile && currentProfile.is_banned) return showToast('حسابك محظور',true); openModal('uploadModal'); }
+['dragenter','dragover'].forEach(ev=>fileDrop.addEventListener(ev,e=>{e.preventDefault();fileDrop.classList.add('dragover');}));
+['dragleave','drop'].forEach(ev=>fileDrop.addEventListener(ev,e=>{e.preventDefault();fileDrop.classList.remove('dragover');}));
+fileDrop.addEventListener('drop',e=>{if(e.dataTransfer.files.length)setFiles(e.dataTransfer.files);});
+fileDrop.addEventListener('click',()=>fileInput.click());
+fileInput.addEventListener('change',e=>{if(e.target.files.length)setFiles(e.target.files);});
+async function setFiles(files) {
+  const arr=Array.from(files||[]); if(!arr.length)return;
+  currentFiles=[];currentFileType=null;selectedFile.textContent='';multiPreview.innerHTML='';multiPreview.classList.remove('active');
+  const isImage=arr.every(f=>f.type.startsWith('image/'));
+  const isVideo=arr.length===1 && arr[0].type.startsWith('video/');
+  if(currentPostType==='image'){
+    if(!isImage)return showToast('قسم الصور يقبل الصور فقط',true);
+    if(arr.length>8)return showToast('الحد الأقصى 8 صور للمنشور الواحد',true);
+    if(arr.some(f=>f.size>12*1024*1024))return showToast('حجم الصورة الواحدة يجب ألا يتجاوز 12MB',true);
+    currentFiles=arr;currentFileType='image';selectedFile.textContent=`✓ تم اختيار ${arr.length} ${arr.length===1?'صورة':'صور'}`;renderMediaUploadPreview();return;
   }
-  if(currentPostType==='audio') {
-    if(arr.length!==1 || !arr[0].type.startsWith('audio/')) return showToast('اختر ملفاً صوتياً واحداً فقط',true);
-    currentFiles=[arr[0]]; currentFileType='audio'; selectedFile.textContent=`✓ ${arr[0].name} — ${(arr[0].size/1024/1024).toFixed(2)} MB`; return;
+  if(currentPostType==='video'){
+    if(!isVideo)return showToast('اختر مقطع فيديو واحداً فقط',true);
+    if(arr[0].size>250*1024*1024)return showToast('حجم الفيديو يجب ألا يتجاوز 250MB',true);
+    const duration=await readVideoDuration(arr[0]);
+    if(!Number.isFinite(duration))return showToast('تعذّر قراءة مدة الفيديو؛ جرّب ملفاً آخر',true);
+    if(duration>420)return showToast('مدة الفيديو تتجاوز الحد المسموح (7 دقائق)',true);
+    currentFiles=arr;currentFileType='video';selectedFile.textContent=`✓ ${arr[0].name} — ${formatDur(duration)}`;renderMediaUploadPreview();return;
   }
-  showToast('نوع النشر هذا لا يقبل مرفقات',true);
 }
-function setCodeImages(files) {
-  const arr=Array.from(files||[]); if(!arr.length) return;
-  if(arr.some(f=>!f.type.startsWith('image/'))) return showToast('المرفقات هنا تقبل الصور فقط',true);
-  if(codeImageFiles.length+arr.length>8) return showToast('الحد الأقصى 8 صور للمنشور الواحد',true);
-  if(arr.some(f=>f.size>5*1024*1024)) return showToast('حجم الصورة الواحدة يجب ألا يتجاوز 5MB',true);
-  codeImageFiles=codeImageFiles.concat(arr); renderCodeImagePreview();
-}
-function renderCodeImagePreview() {
-  const box=$('codeImagePreview'); if(!box) return;
-  box.querySelectorAll('img').forEach(img=>{if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src)});
-  box.innerHTML=codeImageFiles.map((f,i)=>`<div class="code-image-preview-item"><img src="${URL.createObjectURL(f)}" alt="معاينة الصورة"><button type="button" onclick="removeCodeImage(${i})" aria-label="حذف الصورة"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
-}
-function removeCodeImage(i) { codeImageFiles.splice(i,1); renderCodeImagePreview(); }
-
-function renderCodeUploadPreview() {
+function readVideoDuration(file){return new Promise(resolve=>{const v=document.createElement('video'),u=URL.createObjectURL(file);v.preload='metadata';v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(u);resolve(d);};v.onerror=()=>{URL.revokeObjectURL(u);resolve(NaN);};v.src=u;});}
+function renderMediaUploadPreview(){
   multiPreview.classList.add('active');
-  multiPreview.innerHTML = currentFiles.map((f,i)=>`<div class="code-upload-file"><i class="fa-${f.name.toLowerCase().endsWith('.py')?'brands fa-python':'solid fa-file-lines'}"></i><span><b>${esc(f.name)}</b><small>${(f.size/1024).toFixed(1)} KB · ${f.name.split('.').pop().toUpperCase()}</small></span><button type="button" class="remove-btn" onclick="removeCodeUploadFile(${i})" aria-label="حذف الملف"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
+  multiPreview.innerHTML=currentFiles.map((f,i)=>{const u=URL.createObjectURL(f);const media=f.type.startsWith('video/')?`<video src="${u}" controls playsinline></video>`:`<img src="${u}" alt="معاينة">`;return `<div class="multi-preview-item">${media}<button class="remove-btn" type="button" onclick="event.stopPropagation(); removeMediaUpload(${i})" aria-label="حذف"><i class="fa-solid fa-xmark"></i></button></div>`;}).join('');
 }
-function removeCodeUploadFile(i) { currentFiles.splice(i,1); if (!currentFiles.length) { currentFileType=null; selectedFile.textContent=''; multiPreview.innerHTML=''; multiPreview.classList.remove('active'); fileInput.value=''; return; } selectedFile.textContent=`✓ تم اختيار ${currentFiles.length} ملف للمشروع`; renderCodeUploadPreview(); }
-
-function renderMultiPreview() {
-  if (currentFiles.length <= 1) { multiPreview.innerHTML = ''; multiPreview.classList.remove('active'); return; } multiPreview.classList.add('active');
-  multiPreview.innerHTML = currentFiles.map((f, i) => { const u = URL.createObjectURL(f); return `<div class="multi-preview-item"><img src="${u}" alt=""><button type="button" class="remove-btn" onclick="removePreviewImage(${i})" aria-label="حذف"><i class="fa-solid fa-xmark"></i></button></div>`; }).join('');
-}
-function removePreviewImage(idx) { if (!currentFiles[idx]) return; currentFiles.splice(idx, 1); if (currentFiles.length === 0) { resetUploadForm(); return; } if (currentFiles.length === 1) { const f = currentFiles[0]; currentFileType = 'image'; selectedFile.textContent = `✓ 🖼️ ${f.name} — ${(f.size/1024/1024).toFixed(2)} MB`; multiPreview.innerHTML = ''; multiPreview.classList.remove('active'); return; } selectedFile.textContent = `✓ ${currentFiles.length} صورة مختارة`; renderMultiPreview(); }
-function getPostImageUrls(v) { if (!v) return []; let urls = v.media_urls; if (Array.isArray(urls) && urls.length) return urls.filter(Boolean); if (typeof urls === 'string') { try { const parsed = JSON.parse(urls); if (Array.isArray(parsed) && parsed.length) return parsed.filter(Boolean); } catch(e) {} } return v.media_url ? [v.media_url] : []; }
-function scrollCarousel(postId, dir) { const track = document.querySelector(`.card-carousel-track[data-carousel-id="${postId}"]`); if (!track) return; const slideW = track.clientWidth; track.scrollBy({ left: dir * slideW, behavior: 'smooth' }); }
-function setupCarousels() { document.querySelectorAll('.card-carousel-track').forEach(track => { if (track.dataset.bound) return; track.dataset.bound = '1'; const card = track.closest('.carousel-card'); if (!card) return; const counter = card.querySelector('.card-carousel-counter'); const dots = card.querySelectorAll('.card-carousel-dot'); let rafPending = false; track.addEventListener('scroll', () => { if (rafPending) return; rafPending = true; requestAnimationFrame(() => { rafPending = false; const w = track.clientWidth; if (!w) return; const idx = Math.round(track.scrollLeft / w); dots.forEach((d, i) => d.classList.toggle('active', i === idx)); if (counter) { const total = dots.length; counter.innerHTML = `<i class="fa-solid fa-images"></i> ${Math.min(idx + 1, total)}/${total}`; } }); }, { passive: true }); }); }
-function setupCarouselViews() { document.querySelectorAll('.carousel-card').forEach(card => { if (card.dataset.viewBound) return; card.dataset.viewBound = '1'; const postId = card.getAttribute('data-row-id'); if (!postId) return; const obs = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { markViewed(postId); obs.disconnect(); } }); }, { threshold: 0.5 }); obs.observe(card); }); }
-async function uploadContent() {
-  const title = $('uploadTitle').value.trim(); const richEditor = $('uploadRichEditor'); const desc = sanitizeRichHTML(richEditor ? richEditor.innerHTML : $('uploadDesc').value).trim(); if (!currentUser) return showToast('يجب تسجيل الدخول', true);
-  if (currentPostType === 'text') { if (!desc) return showToast('اكتب نصك أولاً', true); } else { if (!title) return showToast('العنوان مطلوب', true); if (currentFiles.length === 0) return showToast(currentPostType==='code' ? 'اختر ملفاً واحداً على الأقل للمشروع' : 'اختر ملفاً', true); }
-  uploadBtn.disabled = true; uploadBtn.innerHTML = '<span class="spinner-border"></span> جاري الرفع...'; progressWrap.classList.add('active'); progressFill.style.width = '0%'; progressPct.textContent = '0%'; progressStat.textContent = currentPostType === 'text' ? 'جاري النشر...' : 'جاري رفع الملفات...';
-  try {
-    let mediaUrl = '', mediaUrls = null, codeFiles = null, codeImageUrls = null, finalType = currentPostType;
-    if (currentPostType === 'code') {
-      codeFiles = [];
-      for (let i=0;i<currentFiles.length;i++) {
-        const file=currentFiles[i]; progressStat.textContent=`رفع ملفات المشروع (${i+1}/${currentFiles.length})...`;
-        const url=await uploadFileToStorage(file,'code'); codeFiles.push({name:file.name,url,size:file.size,type:file.name.toLowerCase().endsWith('.py')?'python':'text'});
-        const pct=Math.round(((i+1)/currentFiles.length)*100); progressFill.style.width=pct+'%'; progressPct.textContent=pct+'%';
-      }
-      mediaUrl=codeFiles[0]?.url || ''; finalType='code';
-      if(codeImageFiles.length){ codeImageUrls=[]; for(let i=0;i<codeImageFiles.length;i++){ progressStat.textContent=`رفع الصور المرفقة (${i+1}/${codeImageFiles.length})...`; const imageUrl=await uploadFileToStorage(codeImageFiles[i],'media'); codeImageUrls.push(imageUrl); const pct=Math.round(((i+1)/codeImageFiles.length)*100); progressFill.style.width=pct+'%'; progressPct.textContent=pct+'%'; } }
-    } else if (currentPostType !== 'text') {
-      if (currentFiles.length === 1) { const file = currentFiles[0]; const folder = currentFileType === 'audio' ? 'audio' : 'media'; mediaUrl = await uploadFileToStorage(file, folder); finalType = currentFileType; }
-      else { mediaUrls = []; for (let i = 0; i < currentFiles.length; i++) { progressStat.textContent = `رفع الصور (${i+1}/${currentFiles.length})...`; const url = await uploadFileToStorage(currentFiles[i], 'media'); mediaUrls.push(url); progressFill.style.width = `${((i + 1) / currentFiles.length) * 100}%`; progressPct.textContent = `${Math.round(((i + 1) / currentFiles.length) * 100)}%`; } mediaUrl = mediaUrls[0]; finalType = 'image'; }
+function removeMediaUpload(i){const f=currentFiles[i];if(!f)return;currentFiles.splice(i,1);if(!currentFiles.length){currentFileType=null;selectedFile.textContent='';multiPreview.innerHTML='';multiPreview.classList.remove('active');fileInput.value='';return;}selectedFile.textContent=`✓ تم اختيار ${currentFiles.length} صور`;renderMediaUploadPreview();}
+async function uploadContent(){
+  const title=$('uploadTitle').value.trim(),desc=String($('uploadDesc').value||'').trim();
+  if(!currentUser)return showToast('يجب تسجيل الدخول',true);
+  if(!currentFiles.length)return showToast(currentPostType==='video'?'اختر مقطع فيديو أولاً':'اختر صورة واحدة على الأقل',true);
+  if(currentPostType==='video'&&currentFileType!=='video')return showToast('اختر مقطع فيديو صالحاً',true);
+  if(currentPostType==='image'&&currentFileType!=='image')return showToast('اختر صوراً صالحة',true);
+  uploadBtn.disabled=true;uploadBtn.innerHTML='<span class="spinner-border"></span> جاري الرفع...';progressWrap.classList.add('active');progressFill.style.width='0%';progressPct.textContent='0%';progressStat.textContent='جاري رفع الوسائط...';
+  try{
+    let mediaUrl='',mediaUrls=null,finalType=currentPostType;
+    if(currentPostType==='video'){
+      const duration=await readVideoDuration(currentFiles[0]);if(!Number.isFinite(duration)||duration>420)throw new Error('مدة الفيديو يجب ألا تتجاوز 7 دقائق');
+      mediaUrl=await uploadFileToStorage(currentFiles[0],'media');finalType='video';progressFill.style.width='100%';progressPct.textContent='100%';
+    }else{
+      mediaUrls=[];
+      for(let i=0;i<currentFiles.length;i++){progressStat.textContent=`رفع الصور (${i+1}/${currentFiles.length})...`;mediaUrls.push(await uploadFileToStorage(currentFiles[i],'media'));const pct=Math.round((i+1)/currentFiles.length*100);progressFill.style.width=pct+'%';progressPct.textContent=pct+'%';}
+      mediaUrl=mediaUrls[0];finalType='image';
     }
-    progressStat.textContent = 'جاري نشر المشروع...'; progressFill.style.width = '100%'; progressPct.textContent = '100%';
-    const insertData = { user_id: currentUser.id, title: title || '', description: desc || '', media_url: mediaUrl, media_type: finalType, likes_count: 0, views_count: 0, author_name: currentProfile.display_name || currentProfile.username, author_avatar: currentProfile.avatar_url || '', visibility: $('newPostVisibility')?.value || 'public', comments_enabled: $('newPostComments') ? $('newPostComments').checked : true };
-    if (mediaUrls) insertData.media_urls = mediaUrls;
-    if (codeFiles) insertData.code_files = codeFiles;
-    if (codeImageUrls) insertData.media_urls = codeImageUrls;
-    const { error } = await supabase.from('posts').insert(insertData); if (error) throw new Error('فشل حفظ البيانات: ' + error.message);
-    showToast('✓ تم النشر'); celebrate(); resetUploadForm(); closeModal('uploadModal', true); loadContent();
-  } catch (err) { showToast(err.message || 'خطأ أثناء النشر', true); } finally { uploadBtn.disabled = false; uploadBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> نشر'; progressWrap.classList.remove('active'); }
+    progressStat.textContent='جاري نشر المنشور...';
+    const insertData={user_id:currentUser.id,title,description:desc,media_url:mediaUrl,media_type:finalType,likes_count:0,views_count:0,author_name:currentProfile.display_name||currentProfile.username,author_avatar:currentProfile.avatar_url||'',visibility:$('newPostVisibility')?.value||'public',comments_enabled:$('newPostComments')?$('newPostComments').checked:true};
+    if(mediaUrls&&mediaUrls.length>1)insertData.media_urls=mediaUrls;
+    const {error}=await supabase.from('posts').insert(insertData);if(error)throw new Error('فشل حفظ البيانات: '+error.message);
+    showToast('✓ تم النشر');celebrate();resetUploadForm();closeModal('uploadModal',true);loadContent();
+  }catch(err){showToast(err.message||'خطأ أثناء النشر',true);}finally{uploadBtn.disabled=false;uploadBtn.innerHTML='<i class="fa-solid fa-bolt"></i> نشر';progressWrap.classList.remove('active');}
 }
 
-function resetUploadForm() { if ($('newPostVisibility')) $('newPostVisibility').value = 'public'; if ($('newPostComments')) $('newPostComments').checked = true; $('uploadTitle').value = ''; $('uploadDesc').value = ''; if ($('uploadRichEditor')) $('uploadRichEditor').innerHTML = ''; fileInput.value = ''; $('codeImageInput').value=''; currentFiles = []; codeImageFiles=[]; currentFileType = null; selectedFile.textContent = ''; multiPreview.innerHTML = ''; multiPreview.classList.remove('active'); setPostType('text'); }
+function resetUploadForm() { if ($('newPostVisibility')) $('newPostVisibility').value='public'; if ($('newPostComments')) $('newPostComments').checked=true; $('uploadTitle').value=''; $('uploadDesc').value=''; fileInput.value=''; currentFiles=[]; currentFileType=null; selectedFile.textContent=''; multiPreview.innerHTML=''; multiPreview.classList.remove('active'); setPostType('image'); }
 function shuffleRows(rows) {
   const a = rows.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -2049,16 +2003,24 @@ function cardHTML(v) {
     }
   }
   const media = mtype === 'image' ? `<img class="card-media" src="${url}" alt="${title}" loading="lazy">` : `<video class="card-media" src="${url}" loop playsinline preload="metadata" muted onplay="markViewed('${v.id}')"></video>`;
-  return `<div class="card" data-row-id="${v.id}"><div class="card-media-wrap">${media}${overlayAuthorHTML}${mtype === 'video' ? `<button class="play-big" onclick="event.stopPropagation(); togglePlayPauseCard(this)" type="button"><i class="fa-solid fa-play"></i></button><div class="progress-bar-overlay" onclick="seekVideo(event, this)"><div class="progress-track"><div class="progress-fill-v"></div></div></div>` : ''}</div><div class="card-body"><div class="card-title">${title}</div>${richDesc ? `<div class="card-desc">${richDesc}</div>` : ''}${actionsRowHTML}</div></div>`;
+  return `<div class="card" data-row-id="${v.id}"><div class="card-media-wrap">${media}${overlayAuthorHTML}${mtype === 'video' ? `<button class="landscape-video-btn" type="button" onclick="event.stopPropagation(); toggleLandscapeVideo(this)" title="عرض بالعرض"><i class="fa-solid fa-expand"></i></button><button class="play-big" onclick="event.stopPropagation(); togglePlayPauseCard(this)" type="button"><i class="fa-solid fa-play"></i></button><div class="progress-bar-overlay" onclick="seekVideo(event, this)"><div class="progress-track"><div class="progress-fill-v"></div></div></div>` : ''}</div><div class="card-body"><div class="card-title">${title}</div>${richDesc ? `<div class="card-desc">${richDesc}</div>` : ''}${actionsRowHTML}</div></div>`;
 }
 function renderGrid(container, rows) { if (!container) return; if (!rows.length) { container.innerHTML = `<div class="empty"><i class="fa-solid fa-photo-film"></i><p>لا يوجد محتوى</p><span>اضغط زر + في الأسفل</span></div>`; return; } container.innerHTML = rows.map(cardHTML).join(''); setTimeout(setupBlurUp, 150); }
 function renderReels(rows) {
   if (!rows.length) { reelsBox.innerHTML = `<div class="empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;"><i class="fa-solid fa-film"></i><p>لا توجد ريلزات بعد</p></div>`; return; }
   reelsBox.innerHTML = rows.map(v => {
     const url = escAttr(v.media_url), title = esc(v.title), desc = esc(v.description), richDesc = renderRichHTML(v.description || ''); const canDel = canDelete(v); const author = getUserById(v.user_id); const authorName = esc(author ? (author.display_name || author.username) : 'مجهول'); const avatarImg = author && author.avatar_url ? `<img src="${escAttr(author.avatar_url)}" alt="">` : authorName.charAt(0).toUpperCase(); const authorClick = v.user_id ? `onclick="switchSection('profile','${escAttr(v.user_id)}')"` : ''; const safeTitle = escAttr(v.title); const isLiked = likedVideos.has(v.id); const verified = verifiedBadgeHTML(v.user_id); const commentsCount = commentCounts[v.id] || 0; const boostBtn = isAdmin() ? `<button class="admin-boost-btn" onclick="openBoost('${v.id}')"><i class="fa-solid fa-bolt"></i></button>` : '';
-    return `<div class="reel-item" data-reel-id="${v.id}"><video src="${url}" loop playsinline preload="metadata" onplay="markViewed('${v.id}')"></video><button class="reel-play-big" onclick="toggleReelPlay(this)"><i class="fa-solid fa-play"></i></button><div class="reel-progress"><div class="reel-progress-fill"></div></div><div class="reel-actions">${boostBtn}${currentUser && v.user_id === currentUser.id ? `<button class="icon-btn" onclick="openPostSettings('${v.id}')" title="إعدادات المنشور"><i class="fa-solid fa-sliders"></i></button>` : ''}${canDel ? `<button class="icon-btn del" onclick="deleteItem('${v.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}</div><button class="reel-mute-btn hidden" onclick="event.stopPropagation(); toggleReelMute(this)"><i class="fa-solid fa-volume-xmark"></i></button><div class="reel-overlay"><div class="reel-author card-author" ${authorClick}><div class="card-author-avatar">${avatarImg}</div><div class="card-author-name" style="color:#fff;font-size:13px;">${authorName}${verified}</div></div><h3>${title}</h3>${richDesc ? `<p>${richDesc}</p>` : ''}<div style="display:flex;gap:8px;margin-top:10px;pointer-events:auto;"><button class="icon-btn ${isLiked ? 'liked' : ''}" data-like-id="${v.id}" onclick="toggleLike('${v.id}', this)" style="background:rgba(10,4,5,0.92);color:#fff;border-radius:20px;padding:6px 14px;"><i class="fa-${isLiked ? 'solid' : 'regular'} fa-heart"></i><span>${formatCount(v.likes_count || 0)}</span></button>${v.comments_enabled === false ? '' : `<button class="icon-btn" onclick="openComments('${v.id}', '${safeTitle}', '${escAttr(v.user_id || '')}')" style="background:rgba(10,4,5,0.92);color:#fff;border-radius:20px;padding:6px 14px;"><i class="fa-solid fa-comment"></i><span data-comment-count-id="${v.id}">${formatCount(commentsCount)}</span></button>`}</div></div></div>`;
+    return `<div class="reel-item" data-reel-id="${v.id}"><video src="${url}" loop playsinline preload="metadata" onplay="markViewed('${v.id}')"></video><button class="reel-play-big" onclick="toggleReelPlay(this)"><i class="fa-solid fa-play"></i></button><div class="reel-progress"><div class="reel-progress-fill"></div></div><div class="reel-actions"><button class="icon-btn landscape-btn" onclick="event.stopPropagation(); toggleLandscapeVideo(this)" title="عرض بالعرض"><i class="fa-solid fa-expand"></i></button>${boostBtn}${currentUser && v.user_id === currentUser.id ? `<button class="icon-btn" onclick="openPostSettings('${v.id}')" title="إعدادات المنشور"><i class="fa-solid fa-sliders"></i></button>` : ''}${canDel ? `<button class="icon-btn del" onclick="deleteItem('${v.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}</div><button class="reel-mute-btn hidden" onclick="event.stopPropagation(); toggleReelMute(this)"><i class="fa-solid fa-volume-xmark"></i></button><div class="reel-overlay"><div class="reel-author card-author" ${authorClick}><div class="card-author-avatar">${avatarImg}</div><div class="card-author-name" style="color:#fff;font-size:13px;">${authorName}${verified}</div></div><h3>${title}</h3>${richDesc ? `<p>${richDesc}</p>` : ''}<div style="display:flex;gap:8px;margin-top:10px;pointer-events:auto;"><button class="icon-btn ${isLiked ? 'liked' : ''}" data-like-id="${v.id}" onclick="toggleLike('${v.id}', this)" style="background:rgba(10,4,5,0.92);color:#fff;border-radius:20px;padding:6px 14px;"><i class="fa-${isLiked ? 'solid' : 'regular'} fa-heart"></i><span>${formatCount(v.likes_count || 0)}</span></button>${v.comments_enabled === false ? '' : `<button class="icon-btn" onclick="openComments('${v.id}', '${safeTitle}', '${escAttr(v.user_id || '')}')" style="background:rgba(10,4,5,0.92);color:#fff;border-radius:20px;padding:6px 14px;"><i class="fa-solid fa-comment"></i><span data-comment-count-id="${v.id}">${formatCount(commentsCount)}</span></button>`}</div></div></div>`;
   }).join('');
   setTimeout(setupReelsControls, 100); setTimeout(setupReelsObserver, 150);
+}
+async function toggleLandscapeVideo(btn){
+  const item=btn.closest('.reel-item,.card-media-wrap');const video=item?.querySelector('video');if(!video)return;
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();try{await screen.orientation.unlock();}catch(e){}return;}
+    if(video.requestFullscreen)await video.requestFullscreen();else if(item.requestFullscreen)await item.requestFullscreen();
+    try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(e){showToast('إذا ما انقلبت الشاشة، فعّل التدوير التلقائي من جهازك');}
+  }catch(e){showToast('تعذّر فتح العرض الكامل؛ فعّل تدوير الشاشة في جهازك',true);}
 }
 function setupReelsControls() { document.querySelectorAll('.reel-item').forEach(item => { const video = item.querySelector('video'); const fill = item.querySelector('.reel-progress-fill'); if (!video || video.dataset.rBound) return; video.dataset.rBound = '1'; video.addEventListener('timeupdate', () => { if (fill && video.duration) fill.style.width = ((video.currentTime / video.duration) * 100) + '%'; }); video.addEventListener('click', () => { const btn = item.querySelector('.reel-play-big'); if (btn) toggleReelPlay(btn); }); video.addEventListener('play', () => { const btn = item.querySelector('.reel-play-big'); if (btn) btn.classList.add('hidden'); activeVideo = video; }); video.addEventListener('pause', () => { const btn = item.querySelector('.reel-play-big'); if (btn) btn.classList.remove('hidden'); if (activeVideo === video) activeVideo = null; }); }); }
 function setupReelsObserver() {
@@ -2710,4 +2672,15 @@ header,.bottom-nav{background:rgba(10,4,5,.98)!important}
 #uploadRichEditor{font-weight:450!important;line-height:1.9!important;min-height:120px!important}
 @media(max-width:600px){#commentsModal .comment-item{padding:14px 12px!important}#commentsModal .comment-item.reply{margin-right:25px!important}#commentsModal .comment-item-body{padding-right:49px!important;font-size:13px!important}#commentsModal .comment-avatar{width:39px!important;height:39px!important;border-radius:13px!important}.code-post-images{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))!important}.code-project-card .code-post-head{margin:9px 9px 0!important}}
 @media(prefers-reduced-motion:reduce){#commentsModal .comment-item,#commentsModal .comment-avatar,.code-post-image img{transition:none!important}}
+</style>
+
+<style id="honderhub-final-polish">
+:root{--verified:#55a7ff!important}
+.verified-badge{color:#55a7ff!important;text-shadow:0 0 6px rgba(55,155,255,.55),0 0 13px rgba(55,155,255,.25)!important;filter:drop-shadow(0 0 3px rgba(55,155,255,.35))!important}
+.logo-honder{letter-spacing:.045em}
+.multi-preview-item video{width:100%;max-height:220px;object-fit:contain;background:#05070c;border-radius:12px}
+.landscape-video-btn{position:absolute;z-index:8;top:12px;left:12px;width:38px;height:38px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(8,10,20,.78);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+.reel-actions .landscape-btn{color:#fff!important}
+:fullscreen video{width:100vw!important;height:100vh!important;max-width:100vw!important;max-height:100vh!important;object-fit:contain!important;background:#000!important}
+@media(orientation:landscape){.reel-item:fullscreen{width:100vw;height:100vh}}
 </style>
